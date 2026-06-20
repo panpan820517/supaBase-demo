@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { supabase } from './lib/supabase'
+import { supabase, supabaseConfigError } from './lib/supabase'
 
 const productInitial = {
   name: '',
@@ -56,6 +56,11 @@ export default function App() {
 
   useEffect(() => {
     async function bootstrap() {
+      if (!supabase) {
+        setLoading(false)
+        return
+      }
+
       const {
         data: { session: currentSession },
       } = await supabase.auth.getSession()
@@ -89,6 +94,10 @@ export default function App() {
   }, [])
 
   async function ensureSeeded() {
+    if (!supabase) {
+      return
+    }
+
     const { error } = await supabase.rpc('seed_demo_workspace')
 
     if (error) {
@@ -97,6 +106,10 @@ export default function App() {
   }
 
   async function refreshData() {
+    if (!supabase) {
+      return
+    }
+
     const [{ data: customerRows, error: customerError }, { data: productRows, error: productError }, { data: orderRows, error: orderError }] =
       await Promise.all([
         supabase.from('customers').select('*').order('created_at', { ascending: false }),
@@ -135,6 +148,11 @@ export default function App() {
 
   async function sendMagicLink(event) {
     event.preventDefault()
+    if (!supabase) {
+      setMessage(supabaseConfigError)
+      return
+    }
+
     setSaving(true)
     setMessage('')
 
@@ -151,6 +169,11 @@ export default function App() {
 
   async function createProduct(event) {
     event.preventDefault()
+    if (!supabase) {
+      setMessage(supabaseConfigError)
+      return
+    }
+
     if (!session) {
       setMessage('Sign in before creating products.')
       return
@@ -179,6 +202,11 @@ export default function App() {
 
   async function createCustomer(event) {
     event.preventDefault()
+    if (!supabase) {
+      setMessage(supabaseConfigError)
+      return
+    }
+
     if (!session) {
       setMessage('Sign in before creating customers.')
       return
@@ -205,6 +233,11 @@ export default function App() {
 
   async function createOrder(event) {
     event.preventDefault()
+    if (!supabase) {
+      setMessage(supabaseConfigError)
+      return
+    }
+
     if (!session) {
       setMessage('Sign in before creating orders.')
       return
@@ -237,6 +270,11 @@ export default function App() {
   }
 
   async function deleteRow(table, id) {
+    if (!supabase) {
+      setMessage(supabaseConfigError)
+      return
+    }
+
     if (!session) {
       setMessage('Sign in before deleting records.')
       return
@@ -256,12 +294,65 @@ export default function App() {
   }
 
   async function signOut() {
+    if (!supabase) {
+      return
+    }
+
     await supabase.auth.signOut()
     setMessage('Signed out.')
   }
 
   if (loading) {
     return <div className="screen center">Loading admin workspace...</div>
+  }
+
+  if (supabaseConfigError) {
+    return (
+      <div className="screen">
+        <div className="shell">
+          <main className="content">
+            <section className="panel">
+              <div className="panel-head">
+                <div>
+                  <p className="eyebrow">Deployment Setup</p>
+                  <h3>Supabase environment variables are missing</h3>
+                </div>
+              </div>
+              <p className="muted">
+                This deployment needs the two Vite environment variables below in Vercel.
+              </p>
+              <div className="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Key</th>
+                      <th>Value</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <strong>VITE_SUPABASE_URL</strong>
+                      </td>
+                      <td>https://gudqtyxlnwddlbyhqava.supabase.co</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <strong>VITE_SUPABASE_PUBLISHABLE_KEY</strong>
+                      </td>
+                      <td>Use the same publishable key as your local .env</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p className="hint">
+                After adding them in Vercel Project Settings &gt; Environment Variables, redeploy the site.
+              </p>
+            </section>
+          </main>
+        </div>
+      </div>
+    )
   }
 
   return (
