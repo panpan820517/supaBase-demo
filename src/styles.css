@@ -1,0 +1,286 @@
+:root {
+  font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: #14213d;
+  background:
+    radial-gradient(circle at top left, rgba(255, 196, 61, 0.45), transparent 28%),
+    radial-gradient(circle at right, rgba(0, 119, 182, 0.22), transparent 30%),
+    linear-gradient(180deg, #fffaf0 0%, #f5f7fb 48%, #eef3f7 100%);
+  line-height: 1.5;
+  font-weight: 400;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.screen {
+  min-height: 100vh;
+  padding: 24px;
+}
+
+.center {
+  display: grid;
+  place-items: center;
+}
+
+.shell {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 24px;
+  max-width: 1480px;
+  margin: 0 auto;
+}
+
+.sidebar,
+.panel,
+.stat-card {
+  border: 1px solid rgba(20, 33, 61, 0.08);
+  box-shadow: 0 24px 60px rgba(20, 33, 61, 0.08);
+}
+
+.sidebar {
+  position: sticky;
+  top: 24px;
+  height: fit-content;
+  padding: 28px;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(18px);
+  display: grid;
+  gap: 24px;
+}
+
+.sidebar h1,
+.hero h2,
+.panel h3 {
+  margin: 0;
+}
+
+.muted {
+  color: #5c677d;
+}
+
+.small {
+  font-size: 14px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: #9a6b00;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.login-card,
+.toast,
+.preview-box {
+  border-radius: 20px;
+  background: #f7f1e3;
+  padding: 18px;
+}
+
+.login-card h2 {
+  margin: 0 0 10px;
+}
+
+.stack {
+  display: grid;
+  gap: 12px;
+}
+
+.content {
+  display: grid;
+  gap: 24px;
+}
+
+.hero {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.stat-card {
+  border-radius: 24px;
+  padding: 22px;
+  background: white;
+  display: grid;
+  gap: 10px;
+}
+
+.stat-card span {
+  color: #495057;
+}
+
+.stat-card strong {
+  font-size: 28px;
+}
+
+.tone-gold {
+  background: linear-gradient(135deg, #fff4cc, #ffffff);
+}
+
+.tone-teal {
+  background: linear-gradient(135deg, #dff7f0, #ffffff);
+}
+
+.tone-coral {
+  background: linear-gradient(135deg, #ffe0d6, #ffffff);
+}
+
+.tone-ink {
+  background: linear-gradient(135deg, #e2ebf7, #ffffff);
+}
+
+.panel-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.panel {
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.92);
+  padding: 24px;
+  display: grid;
+  gap: 20px;
+}
+
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.order-panel {
+  padding-bottom: 8px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.order-form {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+input,
+select {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1px solid rgba(20, 33, 61, 0.12);
+  background: rgba(255, 255, 255, 0.9);
+  color: #14213d;
+}
+
+input:focus,
+select:focus {
+  outline: 2px solid rgba(0, 119, 182, 0.25);
+  border-color: #0077b6;
+}
+
+.primary-button,
+.ghost-button,
+.text-button {
+  border: none;
+}
+
+.primary-button,
+.ghost-button {
+  padding: 14px 18px;
+  border-radius: 16px;
+}
+
+.primary-button {
+  background: linear-gradient(135deg, #0077b6, #00b4d8);
+  color: white;
+}
+
+.ghost-button {
+  background: #edf2f7;
+  color: #14213d;
+}
+
+.text-button {
+  background: transparent;
+  color: #c44536;
+  padding: 0;
+}
+
+.table-wrap {
+  overflow: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 520px;
+}
+
+th,
+td {
+  padding: 14px 10px;
+  text-align: left;
+  border-bottom: 1px solid rgba(20, 33, 61, 0.08);
+  vertical-align: top;
+}
+
+td strong,
+td span {
+  display: block;
+}
+
+td span {
+  color: #6c757d;
+  font-size: 13px;
+}
+
+.hint {
+  margin: 8px 0 0;
+  color: #7a6a58;
+  font-size: 13px;
+}
+
+@media (max-width: 1180px) {
+  .shell,
+  .panel-grid,
+  .stats-grid,
+  .form-grid,
+  .order-form {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: static;
+  }
+}
